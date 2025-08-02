@@ -1,0 +1,53 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: tcg_postgres
+    environment:
+      POSTGRES_USER: tcg
+      POSTGRES_PASSWORD: tcg
+      POSTGRES_DB: tcg
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: tcg_qdrant
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: tcg_ollama
+    ports:
+      - "11434:11434"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:11434"]
+      interval: 30s
+      timeout: 30s
+      retries: 5
+    volumes:
+      - ollama_data:/root/.ollama
+
+  init:
+    image: ollama/ollama:latest
+    depends_on:
+      ollama:
+        condition: service_healthy
+    entrypoint: ["/bin/bash", "-c"]
+    # Pull default and fallback models for generation and embeddings.  If one
+    # model is unavailable, the fallback will be pulled instead.
+    command: >-
+      "ollama pull llama3.1:8b-instruct-q4_K_M || ollama pull qwen2.5:7b-instruct-q4_K_M; \
+       ollama pull nomic-embed-text || ollama pull bge-m3"
+
+volumes:
+  postgres_data:
+  qdrant_data:
+  ollama_data:

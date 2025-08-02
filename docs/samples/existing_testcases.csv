@@ -1,0 +1,2 @@
+"Title","Action Steps","Expected Results","Citations"
+"Sample login test","1. Navigate to login page; 2. Enter valid credentials; 3. Click Login","User is redirected to the dashboard","doc1:15-20"

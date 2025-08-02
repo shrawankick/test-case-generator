@@ -1,0 +1,6 @@
+# Placeholder Modelfile for Ollama
+
+# See https://github.com/ollama/ollama for details on creating custom models.
+
+# In this project we rely on pre‑trained open models pulled via `docker compose`.
+# Should you need to build a custom model, define it here.

@@ -1,0 +1,16 @@
+## Dockerfile for the frontend service
+
+# This is a placeholder Dockerfile for the React + Vite application.
+# A typical setup might look like:
+#
+# FROM node:18 AS build
+# WORKDIR /app
+# COPY package*.json ./
+# RUN npm install
+# COPY . .
+# RUN npm run build
+#
+# FROM nginx:alpine
+# COPY --from=build /app/dist /usr/share/nginx/html
+#
+# For now the file is empty because no frontend code exists yet.

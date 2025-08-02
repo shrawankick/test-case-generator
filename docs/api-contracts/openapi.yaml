@@ -1,0 +1,9 @@
+openapi: 3.0.0
+info:
+  title: Test Case Generator API
+  version: 0.1.0
+  description: |
+    This OpenAPI document is a placeholder for the Test Case Generator API.  
+    Define your API contracts here as you implement endpoints in the backend.
+paths: {}
+components: {}

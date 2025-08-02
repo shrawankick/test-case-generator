@@ -1,0 +1,8 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+
+# This solution file is intentionally minimal. To use it, create .NET 8
+# projects for Api, Worker, and Shared in the `backend/src` folder and add
+# them to this solution with `dotnet sln add`.
