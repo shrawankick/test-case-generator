@@ -109,6 +109,17 @@ high‑level tasks planned for the MVP.  A GitHub Project board titled
 "MVP Local‑only" can be used to track progress once this repository
 is pushed to GitHub.
 
+## Next Steps
+
+- Flesh out documentation by completing the initial PRD and architecture
+  outlines in `docs/prd.md` and `docs/architecture.md`.
+- Implement the core backend API and worker logic outlined in the solution
+  file to enable document ingestion and test case generation.
+- Scaffold the React frontend so users can create projects, upload documents
+  and review generated cases.
+- Add automated tests and continuous integration to ensure reliability as the
+  codebase grows.
+
 ## Contributing
 
 Contributions are welcome!  This repository is intentionally minimal; feel
